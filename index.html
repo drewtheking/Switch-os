@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ExtremeXOS (EXOS) Command Reference — v15.5.3.4</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6e00ff, #00aaff);
+      color: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    .search-bar {
+      margin-bottom: 24px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border-color: #00aaff;
+      box-shadow: 0 0 0 3px rgba(0,170,255,0.2);
+    }
+
+    .toc {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+
+    .toc h2 {
+      font-size: 1rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .toc ul {
+      list-style: none;
+      columns: 2;
+      column-gap: 20px;
+    }
+
+    .toc ul li a {
+      color: #58a6ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.9;
+    }
+
+    .toc ul li a:hover { text-decoration: underline; }
+
+    section {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    section h2 {
+      background: #21262d;
+      padding: 14px 20px;
+      font-size: 1rem;
+      color: #58a6ff;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2 .icon {
+      font-size: 1.1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead tr {
+      background: #1c2128;
+    }
+
+    table th {
+      padding: 10px 16px;
+      text-align: left;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8b949e;
+      border-bottom: 1px solid #30363d;
+    }
+
+    table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    table tr:last-child td { border-bottom: none; }
+
+    table tr:hover td { background: #1c2128; }
+
+    code {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.83rem;
+      color: #79c0ff;
+      white-space: nowrap;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-show    { background: #1f4a2e; color: #56d364; }
+    .tag-config  { background: #3b2a08; color: #e3b341; }
+    .tag-clear   { background: #3b1212; color: #f85149; }
+    .tag-enable  { background: #1a3a5c; color: #58a6ff; }
+    .tag-disable { background: #2d2d2d; color: #8b949e; }
+
+    .note {
+      background: #1c2535;
+      border-left: 4px solid #00aaff;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      margin: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      color: #8ab6d8;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: #484f58;
+      border-top: 1px solid #21262d;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ExtremeXOS (EXOS) Command Reference</h1>
+  <p>Summit 1620N &nbsp;|&nbsp; BootROM: 1.0.1.6 &nbsp;|&nbsp; IMG: 15.5.3.4</p>
+  <div class="badge">Part No: 800542-00-09 &nbsp;&bull;&nbsp; Rev 9.0</div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search commands..." onkeyup="filterCommands()" />
+</div>
+
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#port-policy">Port Policy</a></li>
+    <li><a href="#acl">Access Control Lists (ACL)</a></li>
+    <li><a href="#qos">QoS &amp; Traffic Policies</a></li>
+    <li><a href="#vlan">VLAN Management</a></li>
+    <li><a href="#stp">Spanning Tree (STP)</a></li>
+    <li><a href="#lldp">LLDP / CDP</a></li>
+    <li><a href="#port-general">Port General</a></li>
+    <li><a href="#routing">Routing (IP / Layer 3)</a></li>
+    <li><a href="#bgp">BGP</a></li>
+    <li><a href="#ospf">OSPF</a></li>
+    <li><a href="#snmp">SNMP</a></li>
+    <li><a href="#ntp">NTP</a></li>
+    <li><a href="#aaa">AAA / RADIUS / TACACS</a></li>
+    <li><a href="#security">Port Security</a></li>
+    <li><a href="#poe">PoE (Power over Ethernet)</a></li>
+    <li><a href="#lacp">LACP / Link Aggregation</a></li>
+    <li><a href="#syslog">Syslog &amp; Logging</a></li>
+    <li><a href="#system">System &amp; Switch Info</a></li>
+    <li><a href="#diagnostic">Diagnostics &amp; Debug</a></li>
+    <li><a href="#firmware">Firmware &amp; Boot</a></li>
+  </ul>
+</div>
+
+<!-- PORT POLICY -->
+<section id="port-policy">
+  <h2><span class="icon">&#128230;</span> Port Policy</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show policy port 14</code></td><td>Show policy applied to port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show policy</code></td><td>List all policies and their port bindings</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show policy detail</code></td><td>Show detailed rules for all loaded policies</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show policy &lt;name&gt;</code></td><td>Show rules for a specific named policy</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure policy port 14 &lt;policy-name&gt;</code></td><td>Apply a named policy to port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>unconfigure policy port 14</code></td><td>Remove policy from port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>create policy &lt;name&gt;</code></td><td>Create a new policy</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>delete policy &lt;name&gt;</code></td><td>Delete a named policy</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>refresh policy &lt;name&gt;</code></td><td>Reload/refresh a policy from file</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>check policy &lt;name&gt;</code></td><td>Syntax-check a policy file without applying</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ACL -->
+<section id="acl">
+  <h2><span class="icon">&#128274;</span> Access Control Lists (ACL)</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show access-list port 14</code></td><td>Show ACL applied to port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show access-list</code></td><td>Show all ACLs on all ports</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show access-list &lt;acl-name&gt;</code></td><td>Show a specific ACL by name</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure access-list &lt;name&gt; ports 14 ingress</code></td><td>Apply ACL to port 14 ingress</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure access-list &lt;name&gt; ports 14 egress</code></td><td>Apply ACL to port 14 egress</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>unconfigure access-list &lt;name&gt; ports 14 ingress</code></td><td>Remove ingress ACL from port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>unconfigure access-list &lt;name&gt; ports 14 egress</code></td><td>Remove egress ACL from port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>show access-list usage port 14</code></td><td>Show ACL hardware usage on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show access-list counter port 14</code></td><td>Show ACL hit counters on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>clear access-list counter port 14</code></td><td>Reset ACL hit counters on port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- QoS -->
+<section id="qos">
+  <h2><span class="icon">&#9881;</span> QoS &amp; Traffic Policies</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show qosprofile port 14</code></td><td>Show QoS profile assigned to port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show qosprofile</code></td><td>List all QoS profiles</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ports 14 qosmonitor</code></td><td>Show QoS monitoring stats for port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure qosprofile &lt;name&gt; ports 14</code></td><td>Assign a QoS profile to port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure qosprofile &lt;name&gt; minbw &lt;x&gt; maxbw &lt;y&gt;</code></td><td>Set bandwidth limits on a QoS profile</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show diffserv</code></td><td>Show DiffServ configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure diffserv ports 14 &lt;dscp&gt;</code></td><td>Configure DiffServ DSCP marking on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show ports 14 rate-limits</code></td><td>Show rate limiting on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure ports 14 rate-limit flood &lt;pps&gt;</code></td><td>Set flood rate limit on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show dot1p</code></td><td>Show 802.1p CoS-to-QoS mappings</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- VLAN -->
+<section id="vlan">
+  <h2><span class="icon">&#127760;</span> VLAN Management</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show vlan</code></td><td>List all VLANs</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show vlan ports 14</code></td><td>Show VLANs on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show vlan detail</code></td><td>Detailed VLAN info including members</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>create vlan &lt;name&gt; tag &lt;id&gt;</code></td><td>Create a VLAN with tag ID</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>delete vlan &lt;name&gt;</code></td><td>Delete a VLAN</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>configure vlan &lt;name&gt; add ports 14 tagged</code></td><td>Add port 14 as tagged member of VLAN</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure vlan &lt;name&gt; add ports 14 untagged</code></td><td>Add port 14 as untagged member of VLAN</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure vlan &lt;name&gt; delete ports 14</code></td><td>Remove port 14 from VLAN</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>configure ports 14 vlan-translation &lt;old&gt; translate &lt;new&gt;</code></td><td>VLAN translation on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show vlan &lt;name&gt;</code></td><td>Show specific VLAN members and info</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- STP -->
+<section id="stp">
+  <h2><span class="icon">&#128257;</span> Spanning Tree (STP / RSTP / MSTP)</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show stpd</code></td><td>Show all STP domains</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show stpd ports 14</code></td><td>Show STP state on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show stpd detail</code></td><td>Detailed STP info for all domains</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable stpd &lt;domain&gt;</code></td><td>Enable STP on a domain</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable stpd &lt;domain&gt;</code></td><td>Disable STP on a domain</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure stpd &lt;domain&gt; ports edge 14</code></td><td>Set port 14 as STP edge port</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure stpd &lt;domain&gt; ports mode dot1d 14</code></td><td>Set port 14 to 802.1D STP mode</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure stpd mode mstp</code></td><td>Set STP mode to MSTP</td><td><span class="tag tag-config">config</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- LLDP -->
+<section id="lldp">
+  <h2><span class="icon">&#128225;</span> LLDP / CDP</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show lldp</code></td><td>Show LLDP global status</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show lldp port 14</code></td><td>Show LLDP on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show lldp neighbors</code></td><td>Show all discovered LLDP neighbors</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show lldp neighbors port 14</code></td><td>Show LLDP neighbor on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable lldp ports 14</code></td><td>Enable LLDP on port 14</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable lldp ports 14</code></td><td>Disable LLDP on port 14</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure lldp ports 14 advertise &lt;tlv&gt;</code></td><td>Configure LLDP TLV advertisement on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>clear lldp neighbors port 14</code></td><td>Clear LLDP neighbor table for port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PORT GENERAL -->
+<section id="port-general">
+  <h2><span class="icon">&#128268;</span> Port General</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show ports 14 information detail</code></td><td>Full detail on port 14 (speed, duplex, policy)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ports 14 statistics</code></td><td>Tx/Rx statistics for port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ports 14 rxerrors</code></td><td>Receive errors on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ports 14 txerrors</code></td><td>Transmit errors on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ports 14 utilization</code></td><td>Bandwidth utilization on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable ports 14</code></td><td>Enable port 14</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable ports 14</code></td><td>Disable (shut down) port 14</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure ports 14 auto on</code></td><td>Enable auto-negotiation on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure ports 14 speed 1000 duplex full</code></td><td>Force port 14 to 1Gbps full duplex</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure ports 14 display-string "PORT-14"</code></td><td>Set description/label on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>clear counters ports 14</code></td><td>Reset all counters on port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>show configuration ports 14</code></td><td>Show saved config for port 14</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ROUTING -->
+<section id="routing">
+  <h2><span class="icon">&#127758;</span> Routing (IP / Layer 3)</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show iproute</code></td><td>Show IP routing table</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show iparp</code></td><td>Show ARP table</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show iparp port 14</code></td><td>Show ARP entries learned on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ipconfig</code></td><td>Show IP configuration on all interfaces</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure vlan &lt;name&gt; ipaddress &lt;ip&gt; &lt;mask&gt;</code></td><td>Assign IP to a VLAN interface</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>enable ipforwarding</code></td><td>Enable IP routing</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable ipforwarding</code></td><td>Disable IP routing</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure iproute add &lt;net&gt; &lt;mask&gt; &lt;gateway&gt;</code></td><td>Add a static route</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure iproute delete &lt;net&gt; &lt;mask&gt; &lt;gateway&gt;</code></td><td>Remove a static route</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>clear iparp</code></td><td>Clear ARP table</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>ping &lt;ip&gt;</code></td><td>Ping an IP address</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>traceroute &lt;ip&gt;</code></td><td>Traceroute to an IP</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- BGP -->
+<section id="bgp">
+  <h2><span class="icon">&#128246;</span> BGP</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show bgp</code></td><td>Show BGP summary and state</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show bgp neighbor</code></td><td>Show all BGP neighbors</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show bgp routes</code></td><td>Show BGP routing table</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable bgp</code></td><td>Enable BGP globally</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure bgp AS-number &lt;asn&gt;</code></td><td>Set local AS number</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>create bgp neighbor &lt;ip&gt; remote-AS-number &lt;asn&gt;</code></td><td>Add a BGP neighbor</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>enable bgp neighbor &lt;ip&gt;</code></td><td>Enable a BGP neighbor session</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable bgp neighbor &lt;ip&gt;</code></td><td>Disable a BGP neighbor session</td><td><span class="tag tag-disable">disable</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- OSPF -->
+<section id="ospf">
+  <h2><span class="icon">&#128203;</span> OSPF</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show ospf</code></td><td>Show OSPF global state</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ospf neighbor</code></td><td>Show OSPF neighbors</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show ospf lsdb</code></td><td>Show OSPF link state database</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable ospf</code></td><td>Enable OSPF globally</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure ospf routerid &lt;ip&gt;</code></td><td>Set OSPF Router ID</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>enable ospf vlan &lt;name&gt;</code></td><td>Enable OSPF on a VLAN interface</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure ospf vlan &lt;name&gt; area &lt;id&gt;</code></td><td>Assign VLAN interface to OSPF area</td><td><span class="tag tag-config">config</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SNMP -->
+<section id="snmp">
+  <h2><span class="icon">&#128202;</span> SNMP</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show snmp</code></td><td>Show SNMP configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show snmp community</code></td><td>Show SNMP communities</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show snmp trap</code></td><td>Show SNMP trap receivers</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable snmp</code></td><td>Enable SNMP agent</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure snmp community &lt;string&gt; read-only</code></td><td>Create a read-only community string</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure snmp community &lt;string&gt; read-write</code></td><td>Create a read-write community string</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure snmp add trap-receiver &lt;ip&gt; community &lt;str&gt;</code></td><td>Add SNMP trap receiver</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure snmpv3 add user &lt;name&gt;</code></td><td>Add SNMPv3 user</td><td><span class="tag tag-config">config</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- NTP -->
+<section id="ntp">
+  <h2><span class="icon">&#128336;</span> NTP</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show ntp</code></td><td>Show NTP status and servers</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable ntp</code></td><td>Enable NTP client</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure ntp add server &lt;ip&gt;</code></td><td>Add an NTP server</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure ntp delete server &lt;ip&gt;</code></td><td>Remove an NTP server</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>configure timezone &lt;offset&gt;</code></td><td>Set the timezone offset (e.g., -5)</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show clock</code></td><td>Show current date and time</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- AAA -->
+<section id="aaa">
+  <h2><span class="icon">&#128100;</span> AAA / RADIUS / TACACS+</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show radius</code></td><td>Show RADIUS configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show tacacs</code></td><td>Show TACACS+ configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show netlogin</code></td><td>Show 802.1X / network login status</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show netlogin port 14</code></td><td>Show 802.1X state on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable netlogin ports 14</code></td><td>Enable 802.1X network login on port 14</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable netlogin ports 14</code></td><td>Disable 802.1X on port 14</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure radius add primary server &lt;ip&gt; 1812 client-ip &lt;ip&gt;</code></td><td>Add primary RADIUS server</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure radius add secondary server &lt;ip&gt; 1812 client-ip &lt;ip&gt;</code></td><td>Add secondary RADIUS server</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure tacacs add primary server &lt;ip&gt; 49 client-ip &lt;ip&gt;</code></td><td>Add primary TACACS+ server</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show netlogin session</code></td><td>Show active 802.1X sessions</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>clear netlogin state port 14</code></td><td>Reset 802.1X state on port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <h2><span class="icon">&#128737;</span> Port Security</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show port-security port 14</code></td><td>Show port security config on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable port-security ports 14</code></td><td>Enable port security on port 14</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure port-security ports 14 maximum &lt;n&gt;</code></td><td>Set max MAC addresses on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure port-security ports 14 violation restrict</code></td><td>Set violation action to restrict</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show fdb port 14</code></td><td>Show MAC address table for port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>clear fdb port 14</code></td><td>Clear MAC address table for port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>show fdb</code></td><td>Show full MAC/FDB table</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure ports 14 dot1p replacement on</code></td><td>Enable 802.1p dot1p replacement on port 14</td><td><span class="tag tag-config">config</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PoE -->
+<section id="poe">
+  <h2><span class="icon">&#9889;</span> PoE (Power over Ethernet)</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show inline-power</code></td><td>Show PoE global status and power budget</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show inline-power port 14</code></td><td>Show PoE status on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show inline-power configuration port 14</code></td><td>Show PoE configuration on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable inline-power ports 14</code></td><td>Enable PoE on port 14</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable inline-power ports 14</code></td><td>Disable PoE on port 14</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure inline-power ports 14 budget &lt;watts&gt;</code></td><td>Set PoE power budget for port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure inline-power ports 14 priority &lt;high|low|critical&gt;</code></td><td>Set PoE priority for port 14</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>reset inline-power ports 14</code></td><td>Power cycle PoE on port 14</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- LACP -->
+<section id="lacp">
+  <h2><span class="icon">&#128279;</span> LACP / Link Aggregation</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show lacp</code></td><td>Show LACP global status</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show lacp port 14</code></td><td>Show LACP state on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show sharing</code></td><td>Show all LAG/sharing groups</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>enable sharing &lt;master&gt; grouping &lt;ports&gt; algorithm address-based L3</code></td><td>Create a LAG with L3 load balancing</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>enable sharing &lt;master&gt; grouping &lt;ports&gt; lacp</code></td><td>Create LACP-based LAG</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>disable sharing &lt;master&gt;</code></td><td>Remove a LAG group</td><td><span class="tag tag-disable">disable</span></td></tr>
+      <tr><td><code>configure sharing &lt;master&gt; algorithm address-based L3_L4</code></td><td>Set LAG hash algorithm</td><td><span class="tag tag-config">config</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SYSLOG -->
+<section id="syslog">
+  <h2><span class="icon">&#128196;</span> Syslog &amp; Logging</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show log</code></td><td>Show the event log (most recent entries)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show log events</code></td><td>Show all log event types</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show log filter</code></td><td>Show configured log filters</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show syslog</code></td><td>Show syslog server configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure syslog add &lt;ip&gt;</code></td><td>Add a syslog server</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>enable syslog</code></td><td>Enable syslog forwarding</td><td><span class="tag tag-enable">enable</span></td></tr>
+      <tr><td><code>configure log filter &lt;name&gt; add events &lt;event&gt; severity &lt;level&gt;</code></td><td>Add events to a log filter</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>clear log</code></td><td>Clear the event log</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SYSTEM -->
+<section id="system">
+  <h2><span class="icon">&#128421;</span> System &amp; Switch Info</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show version</code></td><td>Show firmware version and hardware info</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show switch</code></td><td>Show switch summary (model, uptime, MAC)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show memory</code></td><td>Show RAM usage</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show cpu</code></td><td>Show CPU utilization</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show temperature</code></td><td>Show sensor temperatures</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show fans</code></td><td>Show fan status</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show power</code></td><td>Show power supply status</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show management</code></td><td>Show management IP and access config</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure snmp sysname &lt;name&gt;</code></td><td>Set switch hostname</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>save configuration</code></td><td>Save running config to flash</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>show configuration</code></td><td>Show full running configuration</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show configuration "ports"</code></td><td>Show only ports section of config</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show configuration "vlan"</code></td><td>Show only VLAN section of config</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>configure ssh2 enable</code></td><td>Enable SSH access</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>configure telnet disable</code></td><td>Disable Telnet access</td><td><span class="tag tag-disable">disable</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- DIAGNOSTICS -->
+<section id="diagnostic">
+  <h2><span class="icon">&#128270;</span> Diagnostics &amp; Debug</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>debug ports 14</code></td><td>Enable debug output for port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show diagnostics port 14</code></td><td>Run cable diagnostics on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>run diagnostics</code></td><td>Run full switch diagnostics</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show tech</code></td><td>Generate tech-support dump (all show info)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show process</code></td><td>Show running system processes</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show eaps</code></td><td>Show EAPS ring status (Ethernet APS)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show eaps port 14</code></td><td>Show EAPS state on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show edp</code></td><td>Show Extreme Discovery Protocol neighbors</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show edp port 14</code></td><td>Show EDP on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show port 14 transceiver information detail</code></td><td>Show SFP/transceiver info on port 14</td><td><span class="tag tag-show">show</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FIRMWARE -->
+<section id="firmware">
+  <h2><span class="icon">&#128190;</span> Firmware &amp; Boot</h2>
+  <table>
+    <thead><tr><th>Command</th><th>Description</th><th>Type</th></tr></thead>
+    <tbody>
+      <tr><td><code>show version</code></td><td>Show current IMG / BootROM version</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>show boot</code></td><td>Show boot configuration (primary/secondary image)</td><td><span class="tag tag-show">show</span></td></tr>
+      <tr><td><code>use image primary</code></td><td>Set primary image as boot image</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>use image secondary</code></td><td>Set secondary image as boot image</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>download image &lt;tftp-ip&gt; &lt;filename&gt; primary</code></td><td>Download new firmware to primary slot via TFTP</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>download image &lt;tftp-ip&gt; &lt;filename&gt; secondary</code></td><td>Download new firmware to secondary slot via TFTP</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>reboot</code></td><td>Reboot the switch</td><td><span class="tag tag-clear">clear</span></td></tr>
+      <tr><td><code>reboot time &lt;mm/dd/yyyy hh:mm:ss&gt;</code></td><td>Schedule a reboot at a specific time</td><td><span class="tag tag-config">config</span></td></tr>
+      <tr><td><code>unconfigure switch all</code></td><td>Factory reset (clear all config)</td><td><span class="tag tag-clear">clear</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">&#9888; <strong>Warning:</strong> <code>unconfigure switch all</code> erases all configuration. Only use when performing a full factory reset.</div>
+</section>
+
+<footer>
+  ExtremeXOS (EXOS) v15.5.3.4 &nbsp;&bull;&nbsp; Summit 1620N &nbsp;&bull;&nbsp;
+  Part No: 800542-00-09 &nbsp;&bull;&nbsp; Rev 9.0
+</footer>
+
+<script>
+  function filterCommands() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('table tbody tr');
+    const sections = document.querySelectorAll('section');
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(input) ? '' : 'none';
+    });
+
+    sections.forEach(section => {
+      const visibleRows = section.querySelectorAll('tbody tr:not([style*="display: none"])');
+      section.style.display = visibleRows.length === 0 && input !== '' ? 'none' : '';
+    });
+  }
+</script>
+
+</body>
+</html>
